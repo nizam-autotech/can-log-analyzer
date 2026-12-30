@@ -11,6 +11,8 @@ A Python command-line tool for reading, validating and analyzing CSV-formatted C
 - Reports message counts by CAN ID
 - Calculates message intervals by channel and CAN ID
 - Displays minimum, maximum and average timing intervals
+- Supports command-line arguments
+- Filters messages by CAN ID
 - Includes automated unit tests
 
 ## Project Structure
@@ -24,7 +26,7 @@ A Python command-line tool for reading, validating and analyzing CSV-formatted C
 | `report.py` | Displays analysis results |
 | `test_reader.py` | Tests log reading |
 | `test_validator.py` | Tests message validation |
-| `test_analyzer.py` | Tests analysis calculations |
+| `test_analyzer.py` | Tests analysis calculations and filtering |
 
 ## Requirements
 
@@ -52,6 +54,40 @@ python main.py
 ```
 
 Enter the path to your log file when prompted.
+
+## Command-Line Options
+
+Run the analyzer with a file path
+
+```powershell
+python main.py can_log.txt
+```
+
+Filter messages by CAN ID
+
+```powershell
+python main.py can_log.txt --id 123
+```
+
+CAN IDs can also include the `0x` prefix
+
+```powershell
+python main.py can_log.txt --id 0x123
+```
+
+Analyze a log stored outside the project folder
+
+```powershell
+python main.py "C:\Users\NIZAM\Downloads\can_log.txt"
+```
+
+Display available options
+
+```powershell
+python main.py --help
+```
+
+The `--id` option filters validated messages before analysis and reporting. If no valid messages match the requested ID, the program displays a message.
 
 ## Example Results
 
@@ -82,4 +118,5 @@ Native ASC and BLF log formats are currently unsupported.
 - CSV
 - Decimal
 - Regular expressions
+- argparse
 - unittest

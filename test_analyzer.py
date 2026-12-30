@@ -5,6 +5,7 @@ from analyzer import (
     analyze_can_messages,
     analyze_message_timing,
     calculate_timing_stats,
+    filter_messages_by_id,
 )
 
 
@@ -51,6 +52,28 @@ class TestAnalyzer(unittest.TestCase):
         )
 
         self.assertEqual(intervals, {})
+
+    def test_filter_messages_by_id(self):
+        messages = [
+            ["0.10", "CAN1", "123", "ABCD"],
+            ["0.20", "CAN1", "456", "1122"],
+            ["0.30", "CAN1", "123", "3344"],
+        ]
+
+        filtered = filter_messages_by_id(messages, "123")
+
+        self.assertEqual(
+            filtered,
+            [
+                ["0.10", "CAN1", "123", "ABCD"],
+                ["0.30", "CAN1", "123", "3344"],
+            ],
+        )
+
+        self.assertEqual(
+            filter_messages_by_id(messages, "789"),
+            [],
+        )
 
 
 if __name__ == "__main__":

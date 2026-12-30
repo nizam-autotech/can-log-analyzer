@@ -54,3 +54,11 @@ def calculate_timing_stats(intervals):
         }
 
     return stats
+def filter_messages_by_id(messages, can_id):
+    filtered_messages = []
+
+    for row in messages:
+        if row[2] == can_id:
+            filtered_messages.append(row)
+
+    return filtered_messages
