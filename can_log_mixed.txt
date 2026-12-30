@@ -1,0 +1,7 @@
+timestamp,channel,can_id,data
+0.10,CAN1,1ab,abcd
+wrong,CAN1,123,1122
+0.30,CAN1,20000000,3344
+0.40,CAN1,456,ABXZ
+0.50,CAN1,789,ABC
+0.60,CAN1,01AB,1122

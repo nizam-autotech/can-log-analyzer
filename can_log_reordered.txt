@@ -1,0 +1,4 @@
+can_id,data,DATA,timestamp,channel
+123,ABCD,0.10,CAN1
+456,1122,0.20,CAN1
+123,ABEF,0.30,CAN1
